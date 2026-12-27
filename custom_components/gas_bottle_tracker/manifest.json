@@ -1,0 +1,1 @@
+{"codeowners":["@m-lammi"],"config_flow":true,"documentation":"https://github.com/m-lammi/hass-gas-bottle-tracker","domain":"gas_bottle_tracker","integration_type":"helper","iot_class":"local_push","issue_tracker":"https://github.com/m-lammi/hass-gas-bottle-tracker/issues","name":"Gas Bottle Tracker","requirements":[],"version":"1.0.5"}

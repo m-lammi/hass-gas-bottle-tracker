@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Gas Bottle Tracker",
+        "description": "Optional notify service (e.g. notify.mobile_app_phone) for switch and reorder alerts. Persistent notifications are always sent.",
+        "data": {
+          "notify_service": "Notify service",
+          "typical_days": "Typical days per bottle",
+          "order_lead_days": "Order lead days"
+        }
+      },
+      "state": {
+        "title": "Current bottle state",
+        "description": "Which bottle is active now, and either when it was delivered (assumed full then) or its approximate level now \u2014 e.g. run the hot water and feel for the cold line on the bottle.",
+        "data": {
+          "active_bottle": "Current active bottle",
+          "start_mode": "I know the",
+          "last_delivery": "Date of last delivery",
+          "approx_percent": "Approximate level"
+        }
+      }
+    },
+    "error": {
+      "delivery_date_required": "Enter the date of the last delivery, or choose approximate level.",
+      "percent_required": "Enter an approximate level, or choose last delivery date."
+    },
+    "abort": {
+      "single_instance_allowed": "Only one Gas Bottle Tracker can be configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "notify_service": "Notify service",
+          "typical_days": "Typical days per bottle",
+          "order_lead_days": "Order lead days"
+        }
+      }
+    }
+  }
+}
