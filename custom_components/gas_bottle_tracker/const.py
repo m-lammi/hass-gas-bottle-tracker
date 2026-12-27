@@ -1,7 +1,7 @@
 """Constants for the Gas Bottle Tracker integration."""
 
 DOMAIN = "gas_bottle_tracker"
-VERSION = "1.0.8"
+VERSION = "2.1.0"
 
 CONF_NOTIFY_SERVICE = "notify_service"
 CONF_TYPICAL_DAYS = "typical_days"

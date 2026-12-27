@@ -60,11 +60,14 @@ grid_options:
   columns: 12
 ```
 
-The card shows both bottles with a hatched level overlay dynamic to the
-estimated percentage, the changeover lever pointing at the active bottle,
-day count / predicted empty / reserve status, and on-image controls.
-Every control is two-tap-to-confirm. The hatch turns amber under 25% and
-red under 10%; empty and on-order bottles are labelled.
+The card shows both bottles in a 3D diorama scene with a level fill
+dynamic to the estimated percentage, the changeover lever pointing at
+the active bottle, and leader-line labels for each bottle. Day and night
+scenes follow the sun by default (`mode: auto | theme | day | night`).
+Optional day count / predicted empty / order-by stats (`show_dates: true`)
+and controls (`show_buttons: false` to hide) sit below the scene. Every
+control is two-tap-to-confirm. The fill turns amber under 25% and red
+under 10%; empty and on-order bottles are labelled.
 
 ## Entities and services
 
