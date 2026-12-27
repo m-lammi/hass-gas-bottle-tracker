@@ -60,3 +60,20 @@ def test_daily_alert_order_needed():
     t.switch_bottles(NOW)
     title, _ = t.daily_alert(NOW)
     assert title == "Gas bottle order needed"
+
+from gas_bottle_tracker.tracker import seed_initial_state  # noqa: E402
+
+def test_seed_from_delivery_date():
+    s = seed_initial_state(active="Right", typical_days=60, order_lead_days=7,
+                           now=NOW, last_delivery=NOW - timedelta(days=15))
+    t = GasBottleTracker(s)
+    assert s.active == "Right" and s.left_status == "Full reserve"
+    assert t.estimated_percent(NOW) == 75.0
+    assert s.learn_from_current is True
+
+def test_seed_from_approx_percent():
+    s = seed_initial_state(active="Left", typical_days=60, order_lead_days=7,
+                           now=NOW, approx_percent=40)
+    t = GasBottleTracker(s)
+    assert round(t.estimated_percent(NOW)) == 40
+    assert s.learn_from_current is False

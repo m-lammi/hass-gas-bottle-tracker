@@ -238,3 +238,42 @@ class GasBottleTracker:
                 f"{empty.strftime('%d %b')}.",
             )
         return None
+
+
+def seed_initial_state(
+    *,
+    active: str,
+    typical_days: float,
+    order_lead_days: float,
+    now: datetime,
+    last_delivery: datetime | None = None,
+    approx_percent: float | None = None,
+) -> TrackerState:
+    """Build starting state from the install questions.
+
+    Either the date the active bottle was delivered/went on (assumed full
+    then, so the first completed bottle can teach typical duration), or
+    an approximate current level percent (e.g. from the hot-water trick:
+    run hot water, feel for the cold line). Percent seeding back-dates
+    active_since so the estimate starts at that percent, and learning is
+    left off because the start was a guess.
+    """
+    state = TrackerState(
+        active=active if active in SIDES else "Left",
+        typical_days=typical_days,
+        order_lead_days=order_lead_days,
+    )
+    state.set_status(state.active, STATUS_IN_USE)
+    state.set_status(state.reserve_side, STATUS_FULL_RESERVE)
+    if last_delivery is not None:
+        state.active_since = last_delivery.isoformat()
+        state.learn_from_current = True
+    elif approx_percent is not None:
+        pct = min(100.0, max(0.0, approx_percent))
+        elapsed = typical_days * (1.0 - pct / 100.0)
+        state.active_since = (now - timedelta(days=elapsed)).isoformat()
+        state.learn_from_current = False
+    else:
+        state.active_since = now.isoformat()
+        state.learn_from_current = True
+    return state

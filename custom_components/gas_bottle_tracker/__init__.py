@@ -23,6 +23,9 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CONF_ACTIVE_BOTTLE,
+    CONF_APPROX_PERCENT,
+    CONF_LAST_DELIVERY,
     CONF_NOTIFY_SERVICE,
     CONF_ORDER_LEAD_DAYS,
     CONF_TYPICAL_DAYS,
@@ -35,7 +38,7 @@ from .const import (
     UNDO_WINDOW_MINUTES,
     VERSION,
 )
-from .tracker import GasBottleTracker, TrackerState
+from .tracker import GasBottleTracker, TrackerState, seed_initial_state
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -66,11 +69,20 @@ class GasBottleManager:
             self.tracker = GasBottleTracker(TrackerState.from_dict(data))
         else:
             opts = {**self.entry.data, **self.entry.options}
-            self.state.typical_days = float(opts.get(CONF_TYPICAL_DAYS, self.state.typical_days))
-            self.state.order_lead_days = float(
-                opts.get(CONF_ORDER_LEAD_DAYS, self.state.order_lead_days)
+            last_delivery = None
+            if opts.get(CONF_LAST_DELIVERY):
+                last_delivery = dt_util.parse_datetime(str(opts[CONF_LAST_DELIVERY]))
+            approx = opts.get(CONF_APPROX_PERCENT)
+            self.tracker = GasBottleTracker(
+                seed_initial_state(
+                    active=str(opts.get(CONF_ACTIVE_BOTTLE, "Left")),
+                    typical_days=float(opts.get(CONF_TYPICAL_DAYS, 60)),
+                    order_lead_days=float(opts.get(CONF_ORDER_LEAD_DAYS, 7)),
+                    now=dt_util.now(),
+                    last_delivery=last_delivery,
+                    approx_percent=float(approx) if approx is not None else None,
+                )
             )
-            self.state.active_since = dt_util.now().isoformat()
             await self._async_save()
 
     async def _async_save(self) -> None:

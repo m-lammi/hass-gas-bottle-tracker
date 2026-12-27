@@ -25,3 +25,10 @@ SERVICE_MARK_REFILLED = "mark_refilled"
 SERVICE_UNDO_SWITCH = "undo_switch"
 
 FRONTEND_URL = "/gas_bottle_tracker_frontend"
+
+CONF_ACTIVE_BOTTLE = "active_bottle"
+CONF_START_MODE = "start_mode"
+CONF_LAST_DELIVERY = "last_delivery"
+CONF_APPROX_PERCENT = "approx_percent"
+START_MODE_DATE = "last_delivery_date"
+START_MODE_PERCENT = "approx_percent"

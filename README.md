@@ -38,6 +38,10 @@ heating vs summer) will skew it. The learned duration adapts over time.
 3. Settings → Devices & services → Add integration → **Gas Bottle Tracker**.
    Optionally set a notify service (e.g. `notify.mobile_app_your_phone`)
    for switch and reorder alerts; persistent notifications are always sent.
+   Setup then asks for your current state: which bottle is active, and
+   either the date of the last delivery (assumed full then) or an
+   approximate level % — run the hot water for a few minutes and feel for
+   the cold line on the bottle if you're not sure.
 
 ### Manual
 
