@@ -1,0 +1,7 @@
+{
+  "config": {
+    "step": {"user": {"title": "Gas Bottle Tracker", "description": "Optional notify service (e.g. notify.mobile_app_phone) for switch and reorder alerts. Persistent notifications are always sent.", "data": {"notify_service": "Notify service", "typical_days": "Typical days per bottle", "order_lead_days": "Order lead days"}}},
+    "abort": {"single_instance_allowed": "Only one Gas Bottle Tracker can be configured."}
+  },
+  "options": {"step": {"init": {"data": {"notify_service": "Notify service", "typical_days": "Typical days per bottle", "order_lead_days": "Order lead days"}}}}
+}

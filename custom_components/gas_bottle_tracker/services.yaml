@@ -1,0 +1,12 @@
+switch_bottles:
+  name: Switch bottles
+  description: Mark the active bottle empty and start the other bottle assumed full.
+mark_ordered:
+  name: Mark ordered
+  description: Mark the empty bottle as ordered.
+mark_refilled:
+  name: Mark refilled
+  description: Mark the ordered bottle as a full reserve without switching.
+undo_switch:
+  name: Undo switch
+  description: Undo the last switch (available for 5 minutes after switching).
